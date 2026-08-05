@@ -394,7 +394,7 @@ create policy "listing owner reads leads"
     exists (
       select 1 from properties p
       where p.id = leads.property_id
-        and p.owner_profile_id::text = auth.uid()
+        and p.owner_profile_id = auth.uid()
     )
   );
 
@@ -408,8 +408,8 @@ create policy "anyone submits a lead"
 drop policy if exists "own profile" on profiles;
 create policy "own profile"
   on profiles for all
-  using (id::text = auth.uid())
-  with check (id::text = auth.uid());
+  using (id = auth.uid())
+  with check (id = auth.uid());
 
 -- Chat: readable by anyone holding the (unguessable) conversation id, so the
 -- browser can subscribe to Realtime directly with the anon key. Every write
