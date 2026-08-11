@@ -14,7 +14,7 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg,#4b4fc4 0%,#6b3fbe 55%,#dba43c 100%)",
+          background: "linear-gradient(135deg,#9a4873 0%,#b25a82 55%,#d887ae 100%)",
           borderRadius: 16,
         }}
       >
