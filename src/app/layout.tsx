@@ -10,6 +10,8 @@ import { AuthProvider } from "@/components/providers/auth-provider";
 import { SavedProvider } from "@/components/providers/saved-provider";
 import { ListingQuotaProvider } from "@/components/providers/listing-quota-provider";
 import { SiteChrome } from "@/components/layout/site-chrome";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { CompareTray } from "@/components/property/compare-tray";
 import { ServiceWorkerRegistrar } from "@/components/providers/service-worker";
 import { Toaster } from "@/components/ui/sonner";
@@ -74,7 +76,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -96,7 +98,9 @@ export default function RootLayout({
                   Skip to content
                 </a>
 
-                <SiteChrome>{children}</SiteChrome>
+                <SiteChrome header={<SiteHeader />} footer={<SiteFooter />}>
+                  {children}
+                </SiteChrome>
 
                 <CompareTray />
                 <ServiceWorkerRegistrar />

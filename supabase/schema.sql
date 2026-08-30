@@ -354,6 +354,27 @@ create table if not exists ad_campaigns (
   created_at   timestamptz not null default now()
 );
 
+-- Editable site copy — a single row, edited from /admin/site-content.
+-- Public read (the live site renders from it), writes go through the admin
+-- API using the service-role key like every other admin table here.
+create table if not exists site_settings (
+  id                text primary key default 'default',
+  tagline           text,
+  description       text,
+  email             text,
+  phone             text,
+  whatsapp          text,
+  address           text,
+  social_instagram  text,
+  social_linkedin   text,
+  social_x          text,
+  social_youtube    text,
+  hero_eyebrow      text,
+  hero_subheading   text,
+  stats             jsonb not null default '[]',
+  updated_at        timestamptz not null default now()
+);
+
 -- Keep updated_at honest ----------------------------------------------------
 create or replace function set_updated_at() returns trigger as $$
 begin
@@ -439,3 +460,11 @@ create policy "public reads published posts"
 
 -- Ad campaigns: admin-only, no client-facing policy at all.
 alter table ad_campaigns enable row level security;
+
+-- Site settings: anyone may read (the live site renders from this row);
+-- writes go through the admin API (service-role key) only.
+alter table site_settings enable row level security;
+drop policy if exists "public reads site settings" on site_settings;
+create policy "public reads site settings"
+  on site_settings for select
+  using (true);

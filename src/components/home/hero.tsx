@@ -13,14 +13,13 @@ const TRUST = [
   { Icon: TrendingUp, label: "Live locality pricing" },
 ];
 
-const STATS = [
-  { value: "1.1 Lakh+", label: "Active listings" },
-  { value: "8", label: "Metro markets" },
-  { value: "4,200+", label: "Verified agents" },
-  { value: "₹9,800 Cr", label: "Property transacted" },
-];
+interface HeroProps {
+  eyebrow: string;
+  subheading: string;
+  stats: { value: string; label: string }[];
+}
 
-export function Hero() {
+export function Hero({ eyebrow, subheading, stats }: HeroProps) {
   return (
     <section className="relative overflow-hidden">
       {/* Ambient background ------------------------------------------- */}
@@ -40,7 +39,7 @@ export function Hero() {
                 <span className="bg-success relative flex size-1.5 rounded-full">
                   <span className="bg-success absolute inline-flex size-full animate-ping rounded-full opacity-70" />
                 </span>
-                Now live across 8 metro markets
+                {eyebrow}
               </span>
             </motion.div>
 
@@ -62,9 +61,7 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
               className="text-muted-foreground mt-5 max-w-xl text-base leading-relaxed text-pretty sm:text-lg"
             >
-              Search verified homes, commercial spaces and new launches with
-              real floor plans, honest pricing and the paperwork checked before
-              it reaches you.
+              {subheading}
             </motion.p>
 
             <motion.ul
@@ -193,7 +190,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.42 }}
           className="mt-10 grid grid-cols-2 gap-4 sm:mt-12 lg:grid-cols-4"
         >
-          {STATS.map((s) => (
+          {stats.map((s) => (
             <div
               key={s.label}
               className="glass shadow-soft rounded-2xl px-4 py-4 text-center sm:px-5"

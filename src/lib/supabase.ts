@@ -56,4 +56,5 @@ export const TABLES = {
   blogPosts: "blog_posts",
   coupons: "coupons",
   adCampaigns: "ad_campaigns",
+  siteSettings: "site_settings",
 } as const;

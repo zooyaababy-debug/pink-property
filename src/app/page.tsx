@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getAllProperties } from "@/lib/data/properties-source";
+import { getSiteSettings } from "@/lib/data/site-settings-source";
 import { FREE_LISTING_LIMIT, SITE } from "@/lib/constants";
 import { buildMetadata, faqSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -50,7 +51,7 @@ const HOME_FAQS = [
 ];
 
 export default async function HomePage() {
-  const all = await getAllProperties();
+  const [all, settings] = await Promise.all([getAllProperties(), getSiteSettings()]);
   const featured = all.filter((p) => p.featured || p.verified);
   const premium = [...all]
     .filter((p) => p.premium && p.intent !== "rent")
@@ -58,7 +59,11 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero
+        eyebrow={settings.heroEyebrow}
+        subheading={settings.heroSubheading}
+        stats={settings.stats}
+      />
       <FeaturedProperties properties={featured} />
       <PremiumListings properties={premium} />
       <PropertyCategories />

@@ -1,13 +1,19 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
 
 /** Routes that render full-bleed, without the marketing header/footer. */
 const CHROMELESS_PREFIXES = ["/virtual-tour/"];
 
-export function SiteChrome({ children }: { children: React.ReactNode }) {
+export function SiteChrome({
+  header,
+  footer,
+  children,
+}: {
+  header: React.ReactNode;
+  footer: React.ReactNode;
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const chromeless = CHROMELESS_PREFIXES.some((p) => pathname?.startsWith(p));
 
@@ -17,11 +23,11 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <SiteHeader />
+      {header}
       <main id="main" className="flex-1">
         {children}
       </main>
-      <SiteFooter />
+      {footer}
     </div>
   );
 }

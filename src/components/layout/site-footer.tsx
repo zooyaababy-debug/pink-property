@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { InstagramIcon, LinkedinIcon, YoutubeIcon } from "@/components/shared/social-icons";
 import { SITE } from "@/lib/constants";
+import { getSiteSettings } from "@/lib/data/site-settings-source";
 import { CITIES } from "@/lib/data/cities";
 import { Logo } from "@/components/layout/logo";
 import { Separator } from "@/components/ui/separator";
@@ -39,7 +40,9 @@ const COLUMNS = [
   },
 ];
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const settings = await getSiteSettings();
+
   return (
     <footer className="border-t">
       <div className="mesh-hero">
@@ -48,35 +51,33 @@ export function SiteFooter() {
             <div className="max-w-sm">
               <Logo />
               <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
-                A premium marketplace for buying, renting and investing in
-                verified homes, commercial spaces and new launches across
-                India&apos;s eight largest property markets.
+                {settings.description}
               </p>
 
               <ul className="mt-6 space-y-2.5 text-sm">
                 <li className="flex items-start gap-2.5">
                   <MapPin className="text-brand mt-0.5 size-4 shrink-0" />
-                  <span className="text-muted-foreground">{SITE.address}</span>
+                  <span className="text-muted-foreground">{settings.address}</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Phone className="text-brand size-4 shrink-0" />
-                  <a href={`tel:${SITE.phone}`} className="hover:text-brand">
-                    {SITE.phone}
+                  <a href={`tel:${settings.phone}`} className="hover:text-brand">
+                    {settings.phone}
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Mail className="text-brand size-4 shrink-0" />
-                  <a href={`mailto:${SITE.email}`} className="hover:text-brand">
-                    {SITE.email}
+                  <a href={`mailto:${settings.email}`} className="hover:text-brand">
+                    {settings.email}
                   </a>
                 </li>
               </ul>
 
               <div className="mt-6 flex gap-2">
                 {[
-                  { href: SITE.social.instagram, Icon: InstagramIcon, label: "Instagram" },
-                  { href: SITE.social.linkedin, Icon: LinkedinIcon, label: "LinkedIn" },
-                  { href: SITE.social.youtube, Icon: YoutubeIcon, label: "YouTube" },
+                  { href: settings.social.instagram, Icon: InstagramIcon, label: "Instagram" },
+                  { href: settings.social.linkedin, Icon: LinkedinIcon, label: "LinkedIn" },
+                  { href: settings.social.youtube, Icon: YoutubeIcon, label: "YouTube" },
                 ].map(({ href, Icon, label }) => (
                   <a
                     key={label}
